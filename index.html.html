@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recetas Rápidas — Ebook de ensaladas listas en 15 minutos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-hoja:#9E1B1B;      /* rojo principal */
+    --verde-tinta:#6B0F0F;     /* rojo oscuro */
+    --lima:#F2C94C;            /* amarillo para acentos */
+    --tomate:#2E7D32;          /* verde para el botón de compra */
+    --crema-verde:#FBF0EA;     /* crema rosada de fondo */
+    --blanco:#FFFFFF;
+    --texto:#33221F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Instrument Sans',sans-serif;
+    color:var(--texto);
+    background:var(--crema-verde);
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif}
+  a.btn, button.btn{
+    display:inline-block;
+    background:var(--tomate);
+    color:#fff;
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:600;
+    font-size:1.05rem;
+    padding:.9rem 2rem;
+    border-radius:999px;
+    border:none;
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 4px 0 #1B5E20;
+  }
+  a.btn:hover, button.btn:hover{transform:translateY(-2px)}
+  a.btn:focus-visible, button.btn:focus-visible{outline:3px solid var(--verde-hoja);outline-offset:3px}
+
+  /* ---------- HERO ---------- */
+  header{
+    background:var(--verde-hoja);
+    color:var(--blanco);
+    overflow:hidden;
+    position:relative;
+  }
+  .hero{
+    max-width:1080px;
+    margin:0 auto;
+    padding:4.5rem 1.5rem 5.5rem;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:3rem;
+    align-items:center;
+  }
+  .badge-tiempo{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    background:var(--lima);
+    color:var(--verde-tinta);
+    font-weight:600;
+    font-size:.9rem;
+    padding:.35rem 1rem;
+    border-radius:999px;
+    margin-bottom:1.2rem;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,4.2rem);
+    font-weight:800;
+    line-height:1.05;
+    letter-spacing:-.02em;
+  }
+  .hero h1 span{color:var(--lima)}
+  .hero p.sub{
+    margin:1.2rem 0 2rem;
+    font-size:1.15rem;
+    color:#F6DAD1;
+    max-width:32ch;
+  }
+  .hero .precio-mini{margin-top:.8rem;font-size:.9rem;color:#EFC0B5}
+
+  /* Portada del ebook (dibujada en CSS) */
+  .portada{
+    background:var(--blanco);
+    border-radius:14px;
+    padding:2rem 1.6rem;
+    color:var(--verde-tinta);
+    box-shadow:12px 12px 0 rgba(0,0,0,.18);
+    transform:rotate(3deg);
+    max-width:300px;
+    margin:0 auto;
+  }
+  .portada .eti{
+    font-size:.7rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--verde-hoja);
+    font-weight:600;
+  }
+  .portada h3{
+    font-size:1.9rem;
+    font-weight:800;
+    line-height:1.1;
+    margin:.4rem 0 .8rem;
+  }
+  .portada .bowl{font-size:4rem;text-align:center;margin:1rem 0}
+  .portada .pie{
+    border-top:2px solid var(--crema-verde);
+    padding-top:.8rem;
+    font-size:.8rem;
+    color:#5A6B54;
+  }
+
+  /* Cinta de ingredientes */
+  .cinta{
+    background:var(--verde-tinta);
+    padding:.7rem 0;
+    white-space:nowrap;
+    overflow:hidden;
+  }
+  .cinta span{
+    display:inline-block;
+    animation:desfile 22s linear infinite;
+    font-size:.95rem;
+    color:var(--lima);
+    letter-spacing:.05em;
+  }
+  @keyframes desfile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .cinta span{animation:none}
+    a.btn:hover,button.btn:hover{transform:none}
+  }
+
+  /* ---------- BENEFICIOS ---------- */
+  section{padding:4.5rem 1.5rem}
+  .contenedor{max-width:1080px;margin:0 auto}
+  .titulo-seccion{
+    font-size:clamp(1.8rem,4vw,2.4rem);
+    font-weight:800;
+    color:var(--verde-tinta);
+    margin-bottom:2.5rem;
+    letter-spacing:-.01em;
+  }
+  .beneficios{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.5rem;
+  }
+  .tarjeta{
+    background:var(--blanco);
+    border-radius:14px;
+    padding:1.8rem;
+    border:2px solid #F0D8CE;
+  }
+  .tarjeta .icono{font-size:2rem;margin-bottom:.8rem}
+  .tarjeta h3{font-size:1.15rem;font-weight:600;color:var(--verde-tinta);margin-bottom:.4rem}
+  .tarjeta p{font-size:.95rem;color:#5F4A44}
+
+  /* ---------- RECETAS DE MUESTRA ---------- */
+  .muestra{background:var(--blanco)}
+  .recetas{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.5rem;
+  }
+  .receta{
+    background:var(--crema-verde);
+    border-radius:14px;
+    padding:1.6rem;
+    position:relative;
+  }
+  .receta .tiempo{
+    position:absolute;
+    top:1.2rem;
+    right:1.2rem;
+    background:var(--lima);
+    color:var(--verde-tinta);
+    font-weight:600;
+    font-size:.75rem;
+    padding:.2rem .7rem;
+    border-radius:999px;
+  }
+  .receta .emoji{font-size:2.4rem}
+  .receta h3{font-size:1.1rem;font-weight:600;color:var(--verde-tinta);margin:.6rem 0 .3rem}
+  .receta p{font-size:.9rem;color:#5F4A44}
+
+  /* ---------- COMPRA ---------- */
+  .compra{background:var(--verde-hoja);color:var(--blanco)}
+  .caja-precio{
+    max-width:520px;
+    margin:0 auto;
+    background:var(--blanco);
+    color:var(--texto);
+    border-radius:18px;
+    padding:2.5rem 2rem;
+    text-align:center;
+  }
+  .caja-precio .eti{
+    font-size:.75rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--verde-hoja);
+    font-weight:600;
+  }
+  .caja-precio h2{font-size:1.8rem;font-weight:800;color:var(--verde-tinta);margin:.4rem 0 1rem}
+  .precio{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:3rem;
+    font-weight:800;
+    color:var(--verde-tinta);
+  }
+  .precio small{font-size:1rem;font-weight:400;color:#6B5A54}
+  .caja-precio ul{
+    list-style:none;
+    margin:1.5rem 0 2rem;
+    text-align:left;
+    display:inline-block;
+  }
+  .caja-precio li{padding:.3rem 0;font-size:.95rem}
+  .caja-precio li::before{content:"✓ ";color:var(--tomate);font-weight:700}
+  .nota-pago{margin-top:1rem;font-size:.8rem;color:#8A7A74}
+
+  footer{
+    background:var(--verde-tinta);
+    color:#D9A5A0;
+    text-align:center;
+    padding:1.8rem 1rem;
+    font-size:.85rem;
+  }
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding:3.5rem 1.5rem 4rem;text-align:center}
+    .hero p.sub{margin-left:auto;margin-right:auto}
+    .portada{transform:rotate(0);margin-top:.5rem}
+    .beneficios,.recetas{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <div>
+      <span class="badge-tiempo">⏱️ Listas en 15 minutos o menos</span>
+      <h1>Recetas <span>Rápidas</span></h1>
+      <p class="sub">El ebook con 30 ensaladas frescas, fáciles y deliciosas para comer bien sin pasar horas en la cocina.</p>
+      <a class="btn" href="#comprar">Quiero mi ebook</a>
+      <p class="precio-mini">Descarga inmediata en PDF · $6.99 USD</p>
+    </div>
+    <div class="portada" aria-hidden="true">
+      <span class="eti">Ebook · Cocina saludable</span>
+      <h3>Recetas Rápidas</h3>
+      <div class="bowl">🥗</div>
+      <p class="pie">30 ensaladas frescas para el día a día · Edición digital</p>
+    </div>
+  </div>
+  <div class="cinta" aria-hidden="true">
+    <span>🍅 TOMATE · 🥑 AGUACATE · 🥬 LECHUGA · 🌽 MAÍZ · 🥕 ZANAHORIA · 🧀 QUESO · 🍋 LIMÓN · 🫒 ACEITUNAS · 🥒 PEPINO · 🌰 NUECES · 🍅 TOMATE · 🥑 AGUACATE · 🥬 LECHUGA · 🌽 MAÍZ · 🥕 ZANAHORIA · 🧀 QUESO · 🍋 LIMÓN · 🫒 ACEITUNAS · 🥒 PEPINO · 🌰 NUECES ·&nbsp;</span>
+  </div>
+</header>
+
+<section>
+  <div class="contenedor">
+    <h2 class="titulo-seccion">¿Qué encontrarás adentro?</h2>
+    <div class="beneficios">
+      <div class="tarjeta">
+        <div class="icono">🥗</div>
+        <h3>30 recetas paso a paso</h3>
+        <p>Ensaladas completas, con ingredientes fáciles de conseguir en cualquier mercado.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="icono">⏱️</div>
+        <h3>Máximo 15 minutos</h3>
+        <p>Cada receta está pensada para prepararse rápido, ideal para el almuerzo o la cena entre semana.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="icono">🛒</div>
+        <h3>Listas de compras incluidas</h3>
+        <p>Cada receta trae su lista de ingredientes lista para llevar al supermercado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="muestra">
+  <div class="contenedor">
+    <h2 class="titulo-seccion">Un adelanto de las recetas</h2>
+    <div class="recetas">
+      <div class="receta">
+        <span class="tiempo">10 min</span>
+        <div class="emoji">🥑</div>
+        <h3>Ensalada de aguacate y maíz</h3>
+        <p>Fresca, cremosa y con un toque de limón. Perfecta para acompañar cualquier plato.</p>
+      </div>
+      <div class="receta">
+        <span class="tiempo">15 min</span>
+        <div class="emoji">🍗</div>
+        <h3>César rápida con pollo</h3>
+        <p>La clásica de siempre, con un aderezo casero que se prepara en dos minutos.</p>
+      </div>
+      <div class="receta">
+        <span class="tiempo">12 min</span>
+        <div class="emoji">🍅</div>
+        <h3>Mediterránea de tomate y queso</h3>
+        <p>Tomate, queso, aceitunas y albahaca. Simple, colorida y llena de sabor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compra" id="comprar">
+  <div class="caja-precio">
+    <span class="eti">Oferta de lanzamiento</span>
+    <h2>Llévate el ebook hoy</h2>
+    <div class="precio">$6.99 <small>USD</small></div>
+    <ul>
+      <li>30 recetas de ensaladas paso a paso</li>
+      <li>Listas de compras por receta</li>
+      <li>Formato PDF para leer en cualquier dispositivo</li>
+      <li>Descarga inmediata</li>
+    </ul>
+    <button class="btn" onclick="alert('Aquí conectarías tu pasarela de pago (Nequi, PayU, Hotmart, etc.)')">Comprar ahora</button>
+    <p class="nota-pago">Pago único · Sin suscripciones</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Recetas Rápidas · Ebook digital de cocina saludable
+</footer>
+
+</body>
+</html>
